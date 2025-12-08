@@ -26,3 +26,13 @@ networks = {
     ]
   }
 }
+
+
+public_ip_addresses = {
+  pip1 = {
+    pip_name = "todoapp_pip"
+    rg_name = "rg-lab"
+    location = "uk south"
+    allocation_method = "Static"
+  }
+}
