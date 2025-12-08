@@ -1,6 +1,6 @@
 variable "resource_group_names" {
   type = map(object({
-    name     = string
+    rg_name     = string
     location = string
     tags     = optional(map(string))
   }))
