@@ -1,9 +1,28 @@
 resource_group_names = {
   rg1 = {
-    name     = "rg-lab"
-    location = "East US"
+    rg_name  = "rg-lab"
+    location = "uk south"
     tags = {
       application_type = "enterprise"
     }
+  }
+}
+
+networks = {
+  virtual_network1 = {
+    vnet_name = "vnet-uksouth"
+    rg_name   = "rg-lab"
+    location  = "uksouth"
+    vnet_cidr = ["10.0.0.0/16"]
+    subnets = [
+      {
+        subnet_name = "frontend-subnet"
+        subnet_cidr = ["10.0.1.0/24"]
+      },
+      {
+        subnet_name = "backend-subnet"
+        subnet_cidr = ["10.0.2.0/24"]
+      }
+    ]
   }
 }
