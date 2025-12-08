@@ -14,3 +14,10 @@ module "virtual_network" {
   networks   = var.networks
 
 }
+
+module "public_ip_address" {
+  depends_on = [ module.resource_group ]
+  source = "../../modules/azurerm_public_ip"
+  public_ip_addresses = var.public_ip_addresses
+
+}
