@@ -17,7 +17,7 @@ stages:
           inputs:
             provider: 'azurerm'
             command: 'init'
-            workingDirectory: '$(System.DefaultWorkingDirectory)/environmets/dev'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev'
             backendServiceArm: 'Ado-todo-infra-connection'
             backendAzureRmStorageAccountName: 'aibasedtodo'
             backendAzureRmContainerName: 'tfstate'
