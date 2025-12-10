@@ -1,4 +1,5 @@
-trigger: none
+trigger:
+- main
 
 pool: macminipool
 
@@ -22,5 +23,5 @@ stages:
             backendAzureRmContainerName: 'tfstate'
             backendAzureRmKey: 'dev.tf.tfstate'
 
-            
+
 
