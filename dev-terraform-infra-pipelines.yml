@@ -1,0 +1,24 @@
+trigger: none
+
+pool: macminipool
+
+stages:
+  - stage: TerraformInitandPlan
+    displayName: TerraformInitandPlan
+    jobs:
+      - job: TFInitPlan
+        displayName: TFInitPlan
+        steps:
+        - task: TerraformInstaller@1
+          inputs:
+            terraformVersion: 'latest'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/environmets/dev'
+            backendServiceArm: 'Ado-todo-infra-connection'
+            backendAzureRmStorageAccountName: 'aibasedtodo'
+            backendAzureRmContainerName: 'tfstate'
+            backendAzureRmKey: 'dev.tf.tfstate'
+
